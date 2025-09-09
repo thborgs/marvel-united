@@ -1,0 +1,404 @@
+@font-face {
+  font-family: 'Fuse';
+  src: url('./fonts/Fuse-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Refrigerator';
+  src: url('./fonts/Refrigerator-Deluxe-Extrabold.otf') format('opentype');
+}
+
+
+/* Estilos gerais */
+body {
+  margin: 0;
+  font-family: "Fuse", sans-serif;
+  background: #bbbad6;
+  min-height: 100vh;
+  max-width: 480px; /* trava largura em mobile */
+  margin: 0 auto;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #90a0b8;
+  position: relative;
+  z-index: 100;
+  height: 60px; /* Altura fixa para evitar expansão */
+}
+
+.navbar h1 {
+  font-family: "Refrigerator", sans-serif;
+  font-size: 25px;
+  margin: 0;
+  flex: 1;
+  color: #161c26;
+}
+
+.navbar input {
+  flex: 2;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.filter,
+.sort-btn {
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 18px; /* Ajustei o tamanho da fonte para ser igual */
+  cursor: pointer;
+  margin-left: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #161c26;
+}
+
+/* --- MENU SUSPENSO (FILTRO E ORDENAÇÃO) --- */
+.filter-menu,
+.sort-menu {
+  position: absolute;
+  top: 100%; /* Posiciona abaixo da navbar */
+  right: 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  z-index: 99;
+  min-width: 200px; /* Garante que o menu não seja mto estreito */
+}
+
+.filter-menu button,
+.sort-menu button {
+  background: none;
+  border: none;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  color: #161c26;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.filter-menu button:hover,
+.sort-menu button:hover {
+  background: #f0f0f0;
+}
+
+.ability-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+
+/* --- GRID DE CARDS --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 16px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  display: block;
+  object-fit: cover;
+}
+
+.card p {
+  margin: 8px 0;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 360px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .navbar {
+    flex-wrap: wrap; /* Permite que os itens quebrem a linha */
+    height: auto; /* Remove a altura fixa em telas menores */
+    padding: 12px;
+  }
+  .navbar h1,
+  .navbar input {
+    flex: 100%;
+  }
+  .filter,
+  .sort-btn {
+    margin: 8px 4px 0 4px;
+  }
+  .navbar h1 {
+    font-size: 18px;
+    text-align: center;
+  }
+}
+
+/* ==== DETAIL (mobile) ==== */
+.detail-page {
+  background: #bbbad6;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 12px 16px 32px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #16261b;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  font-family: "Fuse", sans-serif;
+}
+
+.detail-header {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: #c7c6da;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.detail-portrait {
+  width: 140px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.detail-header-text {
+  flex: 1;
+  min-width: 0;
+}
+.pt-name {
+  font-family: "Refrigerator", sans-serif;
+  text-transform: uppercase;
+  margin: 0 0 2px 0;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  font-weight: 900;
+}
+.en-name {
+  font-family: "Refrigerator", sans-serif;
+  font-size: 12px;
+  color: #616b7a;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.blurb {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: #222;
+}
+
+.stat-dots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.dot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-yellow {
+  background: #e9d65a;
+}
+.dot-red {
+  background: #e76962;
+}
+.dot-green {
+  background: #6ec36c;
+}
+.dot-teal {
+  background: #84aeb4;
+}
+.dot-label {
+  font-size: 10px;
+  color: #31384a;
+}
+.dot-value {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.chip-title {
+  font-family: "Refrigerator", sans-serif;
+  margin: 18px auto 10px auto;
+  width: max-content;
+  background: #7f93a6;
+  color: #111;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 900;
+  font-size: 20px;
+  font-style: italic;
+  letter-spacing: 0.8px;
+}
+
+/* ====== HABILIDADES ====== */
+.ability-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ability-bar {
+  font-family: "Refrigerator", sans-serif;
+  background: #7f93a6;
+  color: #111;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  padding: 8px 12px;
+  border-radius: 6px 6px 0 0;
+  font-size: 18px;
+}
+.ability-body {
+  background: #eceaf2;
+  color: #1c1c24;
+  border-radius: 0 6px 6px 6px;
+  padding: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+}
+
+/* ====== EQUIPAMENTOS ====== */
+.equipment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.equipment-bar {
+  font-family: "Refrigerator-Deluxe-Extrabold", sans-serif;
+  background: #7f93a6;
+  color: #111;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  padding: 8px 12px;
+  border-radius: 6px 6px 0 0;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+.equipment-body {
+  background: #eceaf2;
+  border-radius: 0 6px 6px 6px;
+  padding: 12px;
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.equipment-body p {
+  margin: 6px 0;
+}
+
+/* Geral */
+.muted {
+  align-items: center;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* empilha no super-pequeno */
+@media (max-width: 360px) {
+  .detail-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .detail-portrait {
+    width: 100%;
+    height: auto;
+  }
+  .stat-dots {
+    width: 100%;
+  }
+}
+
+/* --- NAVEGAÇÃO ENTRE HERÓIS --- */
+.detail-nav-header {
+  display: flex;
+  justify-content: space-between; /* Espalha os itens nas extremidades */
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.hero-nav-buttons {
+  display: flex;
+  gap: 8px; /* Espaço entre os botões de seta */
+}
+
+.nav-btn {
+  background: #90a0b8;
+  color: #161c26;
+  border: none;
+  border-radius: 8px; /* Alterado de 50% para um valor fixo de canto */
+  width: 45px; /* Ajuste a largura para um formato retangular */
+  height: 40px; /* Mantém a altura original ou ajuste se necessário */
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+  font-weight: bold;
+  font-family: "Fuse", sans-serif;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: #71839c;
+}
+
+.nav-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.nav-btn:disabled {
+  background: #d3d3d3;
+  color: #a0a0a0;
+  cursor: not-allowed;
+}
