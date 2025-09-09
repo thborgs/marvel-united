@@ -830,7 +830,7 @@ const detailsByHero = {
         text: " Soco. Neste turno, você pode usar suas ações de Soco em locais adjacentes.",
       },
       {
-        title: "Ilusão Empática",
+        title: "Ilusão Empática (2x)",
         text: "Realoque qualquer número de civis, bandidos e cartas de ameaça entre o seu local e os locais adjacentes.",
       },
     ],
@@ -1254,12 +1254,12 @@ const detailsByHero = {
         text: "Coloque 1 ficha de Movimento em <em>Encolher</em> ou 1 ficha de Soco da reserva em <em>Crescer</em>, se estiverem viradas para cima no Enredo.",
       },
       {
-        title: "Quase Imortal",
-        text: "Enquanto esta carta estiver virada para cima na linha da história, se você começar seu turno com 1 carta na mão, compre 2 cartas na etapa de compra.",
+        title: "Crescer",
+        text: "Enquanto esta carta estiver virada para cima, durante seu turno, você pode descartar qualquer número de fichas desta carta para realizar a mesma quantidade de Soco no seu local.",
       },
       {
-        title: "Invulnerabilidade (2x)",
-        text: "Você não pode sofrer nenhum dano até o início do seu próximo turno.",
+        title: "Encolher",
+        text: "Enquanto esta carta estiver virada para cima, durante seu turno, você pode descartar qualquer número de fichas desta carta para evitar a mesma quantidade de dano no seu local.",
       },
     ],
     equipment: [
